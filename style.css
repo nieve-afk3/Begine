@@ -1,0 +1,70 @@
+:root{--bg:#030503;--card:#0a100a;--g:#39ff14;--gd:#1fa80a;--tx:#e8f5e6;--mu:#8aa086;--line:rgba(57,255,20,.2);--hero-img:none}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 "Inter",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+main{flex:1}
+h1,h2,h3,.brand{font-family:"Rajdhani","Segoe UI",sans-serif;letter-spacing:.02em;line-height:1.05}
+a{color:var(--g);text-decoration:none}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.wrap{width:min(1120px,92%);margin:auto}
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:.8rem 4%;background:rgba(3,5,3,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.5rem;font-size:1.6rem;font-weight:700;color:var(--tx)}
+.brand b{color:var(--g);margin-left:.3rem;text-shadow:0 0 14px var(--g)}
+.menu{display:flex;align-items:center;gap:1.4rem}
+.menu a:not(.btn){color:var(--mu);font-weight:600;transition:color .2s}
+.menu a:hover,.menu a.on{color:var(--g)}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:42px;height:42px;cursor:pointer;flex-direction:column;justify-content:center;gap:6px;padding:0 10px}
+.burger i{display:block;height:2px;background:var(--g)}
+.btn{display:inline-block;background:var(--g);color:#031003;border:0;border-radius:10px;padding:.85rem 1.4rem;font:700 1rem "Rajdhani",sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 0 22px rgba(57,255,20,.35);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(57,255,20,.6)}
+.btn.ghost{background:transparent;color:var(--g);border:1px solid var(--g);box-shadow:none}
+.btn.sm{padding:.45rem 1rem;color:#031003!important}
+.hero{background:linear-gradient(rgba(3,5,3,.6),rgba(3,5,3,.88)),var(--hero-img) center/cover;position:relative;text-align:center;padding:clamp(4rem,12vw,8rem) 0 4rem;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0,rgba(57,255,20,.22),transparent 60%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;mask-image:radial-gradient(ellipse at 50% 30%,#000,transparent 75%);animation:grid 14s linear infinite}
+@keyframes grid{to{background-position:0 0,0 48px,48px 0}}
+.hero>*{position:relative}
+.herologo{width:clamp(72px,16vw,110px);height:auto;margin-bottom:1rem;filter:drop-shadow(0 0 18px rgba(57,255,20,.6))}
+.hero h1{font-size:clamp(3.6rem,15vw,9rem);font-weight:700;text-shadow:0 0 40px rgba(57,255,20,.45)}
+.hero h1 span{color:var(--g)}
+.hero p{color:var(--mu);max-width:36rem;margin:1rem auto 2rem;font-size:1.1rem}
+.ip{display:inline-flex;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--g);border-radius:14px;padding:.5rem .5rem .5rem 1.4rem;box-shadow:0 0 30px rgba(57,255,20,.18);font:700 1.4rem "Rajdhani",sans-serif;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 46px rgba(57,255,20,.4)}}
+.cta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem}
+section{padding:3.5rem 0}
+.sh{font-size:clamp(2rem,6vw,3rem);margin-bottom:.4rem}
+.sub{color:var(--mu);margin-bottom:2rem;max-width:40rem}
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.6rem;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);border-color:var(--g);box-shadow:0 0 30px rgba(57,255,20,.15)}
+.card h3{font-size:1.7rem;color:var(--g);margin-bottom:.6rem}
+.card p,.card li{color:var(--mu)}
+.card ul{padding-left:1.1rem;margin:.8rem 0 1.2rem}
+.vip{display:flex;flex-direction:column}.vip .btn,.gem .btn{margin-top:auto}
+.vip.hot{border-color:var(--g);box-shadow:0 0 34px rgba(57,255,20,.22)}
+.tag{position:absolute;top:-.8rem;right:1rem;background:var(--g);color:#031003;font:700 .8rem "Rajdhani";padding:.15rem .7rem;border-radius:99px;font-style:normal}
+.price{color:var(--tx)!important;font-weight:600}
+.gem{text-align:center;display:flex;flex-direction:column}
+.gemico{width:54px;height:54px;margin:0 auto 1rem;background:var(--g);clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%);filter:drop-shadow(0 0 12px var(--g))}
+.rank{list-style:none;padding:0;display:grid;gap:.6rem}
+.rank li{display:flex;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem 1rem}
+.rank img{border-radius:6px;width:40px;height:40px}.rank b{flex:1}
+.pos{font:700 1.4rem "Rajdhani";color:var(--g);min-width:2rem}.val{color:var(--mu)}
+.rank li:nth-child(-n+3){border-color:var(--g)}
+.empty{text-align:center;padding:3rem 1.5rem}
+.rules{counter-reset:r;display:grid;gap:.8rem;padding:0;list-style:none}
+.rules li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem 1rem 3.4rem;position:relative}
+.rules li:before{content:counter(r);position:absolute;left:1rem;top:.9rem;font:700 1.5rem "Rajdhani";color:var(--g)}
+.rules strong{color:var(--tx)}.rules span{color:var(--mu)}
+.phead{padding:3.5rem 0 0}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;padding:1.6rem 0;border-top:1px solid var(--line);color:var(--mu);font-size:.9rem;margin-top:2rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--g);color:#031003;font-weight:700;padding:.7rem 1.2rem;border-radius:10px;transition:.3s;pointer-events:none;z-index:50;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media(max-width:760px){
+.burger{display:flex}
+.menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#030503;border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .3s}
+.menu.open{max-height:360px}.menu a{padding:.9rem 5%;text-align:left}.menu .btn{margin:.6rem 5%;text-align:center}
+.ip{font-size:1.1rem;gap:.6rem;padding-left:1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+.brand img{filter:drop-shadow(0 0 6px rgba(57,255,20,.6))}
